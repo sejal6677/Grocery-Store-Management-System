@@ -171,13 +171,6 @@ This project provided practical experience in:
 - Authentication and access control.
 - Debugging and extending an existing application.
 
-## Author
-
-**Sejal Sanjay Mali**
-
-- GitHub: https://github.com/sejal6677
-- LinkedIn: https://www.linkedin.com/in/sejal-mali-606092285
-
 ## Project Status
 
 Developed and enhanced as part of practical software development and live project learning.
