@@ -1,0 +1,26 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Local backups
+ui_backup_before_redesign/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+grocery_store_backup.sql
+
+/backend/server.py

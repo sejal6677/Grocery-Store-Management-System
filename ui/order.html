@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Grocery </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="csrf-token" content="kmapods5wQ5L1hn7rcR9OPst7EsN0gC7SrHh3m9K"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,600,700">
+    <link media="all" type="text/css" rel="stylesheet" href="css/bootstrap.min.css">
+    <link media="all" type="text/css" rel="stylesheet" href="css/style.css?v=1.0">
+    <link media="all" type="text/css" rel="stylesheet" href="css/custom.css?v=1.3.8">
+</head>
+<body class="tooltips billing-page app-modern-page">
+<div class="container">
+
+    <header class="header content rows-content-header">
+    <div class="navbar navbar-default">
+        <div class="container dashboard-topbar">
+            <button class="show-sidebar dashboard-menu-toggle" type="button">
+                <i class="zmdi zmdi-menu"></i>
+            </button>
+            <div class="dashboard-search">
+                <i class="zmdi zmdi-search"></i>
+                <input type="search" placeholder="Search something here...">
+            </div>
+            <div class="dashboard-header-right">
+                <button class="dashboard-notification" type="button">
+                    <i class="zmdi zmdi-notifications-none"></i>
+                    <span></span>
+                </button>
+                <div id="user-profile" class="user-profile dashboard-user">
+                    <div class="dashboard-avatar"></div>
+                    <div class="user-profile-details">
+                        <span id="profile-name">Loading...</span>
+                        <small id="profile-email"></small>
+                    </div>
+                    <i class="zmdi zmdi-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+        </div>
+    </div>
+
+    <div class="right content-page">
+        <div class="body content rows scroll-y">
+            <form action="" class="new-order-form">
+                <div class="box-info full" id="taskFormContainer">
+                    <h2 class="dashboard-title">
+                        <span>New Order</span>
+                        <select name="customerId" id="customerId" class="form-control" required>
+                            <option value="">-- Select Customer --</option>
+                        </select>
+                    </h2>
+                </div>
+
+                <section class="order-items-card">
+                    <div class="order-items-toolbar">
+                        <h3>Order Items</h3>
+                        <button class="btn btn-sm btn-primary" type="button" id="addMoreButton">
+                            + Add More
+                        </button>
+                    </div>
+
+                    <div class="order-items-grid order-items-heading">
+                        <div>Product</div>
+                        <div>Price</div>
+                        <div>Quantity</div>
+                        <div>Total</div>
+                        <div>Action</div>
+                    </div>
+
+                    <div class="product-box-extra" id="itemsInOrder"></div>
+                </section>
+
+                <section class="order-payment-footer">
+                    <div class="payment-method-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" name="payment_method" class="form-control">
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Card">Card</option>
+                        </select>
+                    </div>
+
+                    <div class="order-total-actions">
+                        <label for="product_grand_total">Grand Total</label>
+                        <div class="order-total-controls">
+                            <div class="grand-total-field">
+                                <input id="product_grand_total" name="product_grand_total"
+                                       class="product-grand-total" value="0.0" readonly>
+                                <span>Rs</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary" type="button" id="saveOrder">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </form>
+
+            <div class="product-box hidden">
+                <div class="row product-item">
+                    <div class="order-items-grid product-row-grid">
+                        <div class="product-cell">
+                            <select name="product" class="form-control cart-product"></select>
+                        </div>
+                        <div class="product-cell">
+                            <input id="product_price" name="product_price"
+                                   class="form-control product-price" value="0.0" readonly>
+                        </div>
+                        <div class="product-cell">
+                            <input name="qty" type="number" min="1"
+                                   class="form-control product-qty" value="1">
+                        </div>
+                        <div class="product-cell">
+                            <div class="product-total-wrap">
+                                <input id="item_total" name="item_total"
+                                       class="form-control product-total" value="0.0" readonly>
+                                <span>Rs</span>
+                            </div>
+                        </div>
+                        <div class="product-cell product-action-cell">
+                            <button class="btn btn-sm btn-danger remove-row" type="button">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</body>
+<script src="js/packages/jquery.min.js"></script>
+<script src="js/custom/common.js"></script>
+<script src="js/custom/order.js"></script>
+</html>
+
+
+
+
+
+
+
+

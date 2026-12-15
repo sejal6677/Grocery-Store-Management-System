@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="kmapods5wQ5L1hn7rcR9OPst7EsN0gC7SrHh3m9K">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <link rel="stylesheet" href="css/sidebar-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/custom.css?v=1.3.4">
+</head>
+
+<body class="tooltips dashboard-page">
+<div class="container">
+
+    <header class="header content rows-content-header">
+        <div class="navbar navbar-default">
+            <div class="container dashboard-topbar">
+                <button class="show-sidebar dashboard-menu-toggle" type="button">
+                    <i class="zmdi zmdi-menu"></i>
+                </button>
+
+                <div class="dashboard-search">
+                    <i class="zmdi zmdi-search"></i>
+                    <input type="search" placeholder="Search something here...">
+                </div>
+
+                <div class="dashboard-header-right">
+                    <button class="dashboard-notification" type="button">
+                        <i class="zmdi zmdi-notifications-none"></i>
+                        <span></span>
+                    </button>
+
+                    <div id="user-profile" class="user-profile dashboard-user">
+                        <div class="dashboard-avatar"></div>
+                        <div class="user-profile-details">
+                            <span id="profile-name">Loading...</span>
+                            <small id="profile-email"></small>
+                        </div>
+                        <i class="zmdi zmdi-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="right content-page">
+        <div class="body content rows scroll-y dashboard-content">
+
+            <div class="dashboard-welcome">
+                <div>
+                    <h1>Good Morning!</h1>
+                    <p class="dashboard-muted">Here's what's happening with your store today.</p>
+                </div>
+            </div>
+
+            <section class="dashboard-top-grid">
+
+                <div class="dashboard-kpi-grid">
+                    <article class="modern-kpi-card">
+                        <div class="kpi-icon kpi-blue"><i class="zmdi zmdi-shopping-cart"></i></div>
+                        <p>Total Orders</p>
+                        <h2 id="totalOrders">0</h2>
+                        
+                    </article>
+
+                    <article class="modern-kpi-card">
+                        <div class="kpi-icon kpi-green"><i class="zmdi zmdi-check-circle"></i></div>
+                        <p>Orders Completed</p>
+                        <h2 id="ordersCompleted">0</h2>
+                        
+                    </article>
+
+                    <article class="modern-kpi-card">
+                        <div class="kpi-icon kpi-red"><i class="zmdi zmdi-close-circle"></i></div>
+                        <p>Orders Cancelled</p>
+                        <h2 id="ordersCancelled">0</h2>
+                        
+                    </article>
+
+                    <article class="modern-kpi-card kpi-highlight">
+                        <div class="kpi-icon kpi-yellow"><i class="zmdi zmdi-time"></i></div>
+                        <p>Orders Pending</p>
+                        <h2 id="ordersPending">0</h2>
+                        
+                    </article>
+
+                    <article class="modern-kpi-card">
+                        <div class="kpi-icon kpi-green"><i class="zmdi zmdi-money"></i></div>
+                        <p>Total Sales</p>
+                        <h2 id="totalSales">&#8377;0.00</h2>
+                        <span class="kpi-caption">Total revenue</span>
+                    </article>
+
+                    <article class="modern-kpi-card">
+                        <div class="kpi-icon kpi-cyan"><i class="zmdi zmdi-chart"></i></div>
+                        <p>Average Order Value</p>
+                        <h2 id="averageOrderValue">&#8377;0.00</h2>
+                        <span class="kpi-caption">Average per order</span>
+                    </article>
+                </div>
+
+                
+            </section>
+
+            <section class="dashboard-middle-grid">
+
+                <article class="dashboard-card stock-chart-card">
+                    <div class="dashboard-card-heading">
+                        <div>
+                            <h3>Sales Trend</h3>
+                            <p>Daily sales performance</p>
+                        </div>
+                        <span class="dashboard-chart-period">Last 7 days</span>
+                    </div>
+
+                    <div class="dashboard-sales-chart-container">
+                        <canvas id="dashboardSalesChart"></canvas>
+                    </div>
+                
+
+                
+            </section>
+
+            <section class="dashboard-card overview-card">
+                <div class="dashboard-card-heading overview-heading">
+                    <div>
+                        <h3><i class="zmdi zmdi-chart"></i> Current Stock Overview</h3>
+                        <p>Monitor your products and reorder status</p>
+                    </div>
+                    <div class="table-tools">
+                        <input id="stockSearch" type="search" placeholder="Search...">
+                        <button class="small-select" type="button">? Filters</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table dashboard-stock-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Unit</th>
+                                <th>Current Stock</th>
+                                <th>Minimum Stock</th>
+                                <th>Status</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center">Loading inventory...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <div class="modal" id="userProfileModal" role="dialog">
+        <div class="modal-dialog"><div class="modal-content"><div class="modal-body text-center"></div></div></div>
+    </div>
+
+    <div class="modal fade-scale" id="myModal" role="dialog" data-backdrop="static">
+        <div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-body text-center">
+            <img src="https://demo.test.cloint.com/assets/images/spinner.gif" width="40" style="margin:60px auto" alt="">
+        </div></div></div>
+    </div>
+</div>
+
+<script src="js/packages/jquery.min.js"></script>
+<script src="js/custom/common.js"></script>
+<script src="js/packages/chart.umd.min.js"></script>
+    <script src="js/custom/dashboard.js"></script>
+</body>
+</html>

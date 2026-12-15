@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase Orders - Grocery Store</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,600,700">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <link rel="stylesheet" href="css/sidebar-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/custom.css?v=1.3.5">
+</head>
+
+<body class="tooltips app-modern-page">
+<div class="container">
+
+    <header class="header content rows-content-header">
+    <div class="navbar navbar-default">
+        <div class="container dashboard-topbar">
+            <button class="show-sidebar dashboard-menu-toggle" type="button">
+                <i class="zmdi zmdi-menu"></i>
+            </button>
+            <div class="dashboard-search">
+                <i class="zmdi zmdi-search"></i>
+                <input type="search" placeholder="Search something here...">
+            </div>
+            <div class="dashboard-header-right">
+                <button class="dashboard-notification" type="button">
+                    <i class="zmdi zmdi-notifications-none"></i>
+                    <span></span>
+                </button>
+                <div id="user-profile" class="user-profile dashboard-user">
+                    <div class="dashboard-avatar"></div>
+                    <div class="user-profile-details">
+                        <span id="profile-name">Loading...</span>
+                        <small id="profile-email"></small>
+                    </div>
+                    <i class="zmdi zmdi-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+        </div>
+    </div>
+
+    <div class="right content-page">
+        <div class="body content rows scroll-y">
+
+            <div class="box-info full">
+                <h2 class="dashboard-title">
+                    <strong>Purchase Order Management</strong>
+                </h2>
+
+                <div class="panel-body pt-0">
+
+                    <div class="row mb-4">
+                        <div class="col-sm-5">
+                            <input
+                                type="text"
+                                id="purchaseOrderSearch"
+                                class="form-control"
+                                placeholder="Search PO number or supplier">
+                        </div>
+
+                        <div class="col-sm-3">
+                            <select id="purchaseOrderStatusFilter" class="form-control">
+                                <option value="">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Partially Received">Partially Received</option>
+                                <option value="Received">Received</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-primary pull-right"
+                                id="createPurchaseOrderButton">
+                                <i class="zmdi zmdi-plus"></i> Create Purchase Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="purchaseOrderMessage"></div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>PO Number</th>
+                                    <th>Supplier</th>
+                                    <th>Order Date</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                    <th style="width: 190px;">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="purchaseOrdersTableBody">
+                                <tr>
+                                    <td colspan="6">Loading purchase orders...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Create Purchase Order Modal -->
+    <div class="modal fade-scale" id="purchaseOrderModal" role="dialog" data-backdrop="static">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Create Purchase Order</h4>
+                </div>
+
+                <div class="modal-body">
+                    <form id="purchaseOrderForm">
+
+                        <div class="form-group">
+                            <label>Supplier *</label>
+                            <select id="poSupplier" class="form-control" required>
+                                <option value="">Select Supplier</option>
+                            </select>
+                        </div>
+
+                        <hr>
+
+                        <h4>Products</h4>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 35%;">Product</th>
+                                        <th>Quantity</th>
+                                        <th>Purchase Price (?)</th>
+                                        <th>Line Total (?)</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="purchaseOrderItemsBody">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button type="button" class="btn btn-sm btn-info" id="addPurchaseOrderItem">
+                            <i class="zmdi zmdi-plus"></i> Add Product
+                        </button>
+
+                        <h4 class="text-right">
+                            Total: ?<span id="purchaseOrderTotal">0.00</span>
+                        </h4>
+
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" id="savePurchaseOrder">
+                        Create Purchase Order
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Receive Stock Modal -->
+    <div class="modal fade-scale" id="receiveStockModal" role="dialog" data-backdrop="static">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Receive Stock</h4>
+                </div>
+
+                <div class="modal-body">
+                    <p id="receiveProductDetails"></p>
+
+                    <input type="hidden" id="receiveItemId">
+
+                    <div class="form-group">
+                        <label>Remaining Quantity</label>
+                        <input type="text" id="receiveRemainingQuantity" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity Received *</label>
+                        <input
+                            type="number"
+                            id="receiveQuantity"
+                            class="form-control"
+                            min="0.001"
+                            step="0.001"
+                            required>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" id="confirmReceiveStock">
+                        Confirm Receipt
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Order Details Modal -->
+    <div class="modal fade-scale" id="purchaseOrderDetailsModal" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Purchase Order Details</h4>
+                </div>
+
+                <div class="modal-body" id="purchaseOrderDetailsBody">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/packages/jquery.min.js"></script>
+<script src="js/custom/common.js"></script>
+<script src="js/custom/purchase-orders.js"></script>
+<script src="js/packages/bootstrap.min.js"></script>
+
+</body>
+</html>

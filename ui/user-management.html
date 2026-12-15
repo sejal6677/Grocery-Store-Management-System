@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Management - Grocery Store</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,600,700">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <link rel="stylesheet" href="css/sidebar-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/custom.css?v=1.3.5">
+</head>
+
+<body class="tooltips dashboard-page">
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="header content rows-content-header">
+    <div class="navbar navbar-default">
+        <div class="container dashboard-topbar">
+            <button class="show-sidebar dashboard-menu-toggle" type="button">
+                <i class="zmdi zmdi-menu"></i>
+            </button>
+            <div class="dashboard-search">
+                <i class="zmdi zmdi-search"></i>
+                <input type="search" placeholder="Search something here...">
+            </div>
+            <div class="dashboard-header-right">
+                <button class="dashboard-notification" type="button">
+                    <i class="zmdi zmdi-notifications-none"></i>
+                    <span></span>
+                </button>
+                <div id="user-profile" class="user-profile dashboard-user">
+                    <div class="dashboard-avatar"></div>
+                    <div class="user-profile-details">
+                        <span id="profile-name">Loading...</span>
+                        <small id="profile-email"></small>
+                    </div>
+                    <i class="zmdi zmdi-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+        </div>
+    </div>
+
+    <!-- User Management Content -->
+    <div class="right content-page">
+        <div class="body content rows scroll-y">
+
+            <div class="box-info full">
+
+                <h2 class="dashboard-title">
+                    <strong>User Management</strong>
+                </h2>
+
+                <div class="panel-body pt-0">
+
+                    <div class="row mb-4">
+                        <div class="col-sm-12">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-primary pull-right"
+                                data-toggle="modal"
+                                data-target="#userModal">
+                                Add New User
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="userMessage"></div>
+
+                    <h4>Registered Users</h4>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Created At</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td colspan="6">Loading users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal fade-scale" id="userModal" role="dialog" data-backdrop="static">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Create New User</h4>
+                </div>
+
+                <div class="modal-body">
+
+                    <form id="userForm">
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="full_name"
+                                name="full_name"
+                                placeholder="Enter full name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="email"
+                                name="email"
+                                placeholder="Enter email"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select class="form-control" id="role" name="role" required>
+                                <option value="">Select Role</option>
+                                <option value="staff">Staff</option>
+                                <option value="cashier">Cashier</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                placeholder="Minimum 8 characters"
+                                minlength="8"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Confirm password"
+                                minlength="8"
+                                required>
+                        </div>
+
+                        <div id="formMessage"></div>
+
+                    </form>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        data-dismiss="modal">
+                        Close
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="saveUser">
+                        Create User
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/packages/jquery.min.js"></script>
+<script src="js/custom/common.js"></script>
+<script src="js/custom/user-management.js"></script>
+<script src="js/packages/bootstrap.min.js"></script>
+
+</body>
+</html>
+
+
+
+
+

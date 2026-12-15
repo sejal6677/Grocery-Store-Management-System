@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Receipt</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f3f5f4;
+            font-family: Arial, sans-serif;
+            color: #26332d;
+        }
+
+        .receipt {
+            max-width: 650px;
+            margin: auto;
+            padding: 35px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 18px rgba(0,0,0,0.08);
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px dashed #cbd5ce;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .receipt-header h1 {
+            margin: 0 0 8px;
+            color: #176b45;
+        }
+
+        .receipt-header p {
+            margin: 4px 0;
+            color: #68756d;
+        }
+
+        .receipt-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            font-size: 14px;
+        }
+
+        .info-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #718078;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #e8ede9;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th:last-child, td:last-child {
+            text-align: right;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-top: 2px solid #176b45;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .payment-info {
+            padding: 15px;
+            background: #f2f7f3;
+            border-radius: 7px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .thank-you {
+            text-align: center;
+            margin-top: 25px;
+            color: #176b45;
+            font-weight: bold;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 11px 25px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            background: #176b45;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            background: #68756d;
+        }
+
+        .error {
+            text-align: center;
+            color: #b42318;
+            padding: 30px;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .receipt {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 15px;
+            }
+
+            .actions {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .receipt {
+                padding: 20px;
+            }
+
+            .receipt-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt" id="receipt">
+    <div style="text-align:center;padding:30px;">Loading receipt...</div>
+</div>
+
+<script>
+    function formatCurrency(value) {
+        return "₹" + Number(value || 0).toFixed(2);
+    }
+
+    function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    async function loadReceipt() {
+        const orderId = window.location.pathname.split("/").pop();
+        const receiptContainer = document.getElementById("receipt");
+
+        try {
+            const response = await fetch("/api/receipt/" + encodeURIComponent(orderId));
+            const result = await response.json();
+
+            if (!response.ok || !result.success || !result.receipt) {
+                throw new Error(result.message || "Receipt not found.");
+            }
+
+            const order = result.receipt;
+            const items = order.order_details || [];
+
+            const orderDate = new Date(order.datetime);
+            const formattedDate = isNaN(orderDate.getTime())
+                ? escapeHtml(order.datetime)
+                : orderDate.toLocaleString("en-IN");
+
+            const itemRows = items.map(function (item) {
+                return `
+                    <tr>
+                        <td>${escapeHtml(item.product_name)}</td>
+                        <td>${escapeHtml(item.quantity)}</td>
+                        <td>${formatCurrency(item.price_per_unit)}</td>
+                        <td>${formatCurrency(item.total_price)}</td>
+                    </tr>
+                `;
+            }).join("");
+
+            receiptContainer.innerHTML = `
+                <div class="receipt-header">
+                    <h1>Grocery Store</h1>
+                    <p>Sales Receipt</p>
+                    <p>Thank you for shopping with us!</p>
+                </div>
+
+                <div class="receipt-info">
+                    <div class="info-item">
+                        <strong>Receipt Number</strong>
+                        #${escapeHtml(order.order_id)}
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Date & Time</strong>
+                        ${formattedDate}
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Customer Name</strong>
+                        ${escapeHtml(order.customer_name)}
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Payment Method</strong>
+                        ${escapeHtml(order.payment_method)}
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${itemRows}
+                    </tbody>
+                </table>
+
+                <div class="total-row">
+                    <span>Grand Total</span>
+                    <span>${formatCurrency(order.total)}</span>
+                </div>
+
+                <div class="payment-info">
+                    <strong>Payment Details</strong><br>
+                    Payment Method: ${escapeHtml(order.payment_method)}<br>
+                    Transaction ID: ${escapeHtml(order.transaction_id || "N/A")}<br>
+                    Payment Status: Recorded
+                </div>
+
+                <div class="thank-you">
+                    Thank you! Visit us again.
+                </div>
+
+                <div class="actions">
+                    <button onclick="window.print()">Print Receipt</button>
+                    <button class="secondary" onclick="window.close()">Close</button>
+                </div>
+            `;
+
+        } catch (error) {
+            receiptContainer.innerHTML = `
+                <div class="error">
+                    <h2>Unable to load receipt</h2>
+                    <p>${escapeHtml(error.message)}</p>
+                </div>
+            `;
+        }
+    }
+
+    loadReceipt();
+</script>
+
+</body>
+</html>

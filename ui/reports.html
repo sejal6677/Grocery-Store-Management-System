@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Reports | FreshMart</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,600,700">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <link rel="stylesheet" href="css/sidebar-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/custom.css?v=1.3.9">
+
+    <style>
+        .report-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin: 20px 0 25px;
+        }
+        .report-summary-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.05);
+            border: 1px solid #edf0ed;
+        }
+        .report-summary-card .report-label {
+            color: #718078;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .report-summary-card .report-value {
+            color: #174d38;
+            font-size: 27px;
+            font-weight: 700;
+        }
+        .report-section {
+            background: #fff;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.05);
+            border: 1px solid #edf0ed;
+        }
+        .report-section h3 {
+            color: #174d38;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 18px;
+        }
+        .report-section .table {
+            margin-bottom: 0;
+        }
+        .report-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .report-actions button {
+            border-radius: 6px;
+            padding: 9px 16px;
+        }
+        .report-status {
+            color: #718078;
+            padding: 12px 0;
+        }
+        @media (max-width: 600px) {
+            .report-summary-card .report-value {
+                font-size: 23px;
+            }
+            .report-section {
+                padding: 15px;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="tooltips reports-page app-modern-page">
+    <div class="container">
+
+        <header class="header content rows-content-header">
+    <div class="navbar navbar-default">
+        <div class="container dashboard-topbar">
+            <button class="show-sidebar dashboard-menu-toggle" type="button">
+                <i class="zmdi zmdi-menu"></i>
+            </button>
+            <div class="dashboard-search">
+                <i class="zmdi zmdi-search"></i>
+                <input type="search" placeholder="Search something here...">
+            </div>
+            <div class="dashboard-header-right">
+                <button class="dashboard-notification" type="button">
+                    <i class="zmdi zmdi-notifications-none"></i>
+                    <span></span>
+                </button>
+                <div id="user-profile" class="user-profile dashboard-user">
+                    <div class="dashboard-avatar"></div>
+                    <div class="user-profile-details">
+                        <span id="profile-name">Loading...</span>
+                        <small id="profile-email"></small>
+                    </div>
+                    <i class="zmdi zmdi-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+            </div>
+        </div>
+
+        <div class="right content-page">
+            <div class="body content rows scroll-y">
+
+                <div class="box-info full" id="taskFormContainer">
+                    <h2 class="dashboard-title">Sales Reports</h2>
+
+                    <div class="panel-body pt-0">
+
+                        <div class="report-actions">
+                            <button type="button" class="btn btn-success" id="exportSalesCsv">
+                                <i class="zmdi zmdi-download"></i> Export Sales CSV
+                            </button>
+                            <button type="button" class="btn btn-default" id="refreshSalesReport">
+                                <i class="zmdi zmdi-refresh"></i> Refresh
+                            </button>
+                        </div>
+
+                        <p id="reportStatus" class="report-status">Loading sales report...</p>
+
+                        <div class="report-summary-grid">
+                            <div class="report-summary-card">
+                                <div class="report-label">Total Sales Revenue</div>
+                                <div class="report-value" id="totalSales">₹0.00</div>
+                            </div>
+                            <div class="report-summary-card">
+                                <div class="report-label">Total Orders</div>
+                                <div class="report-value" id="totalOrders">0</div>
+                            </div>
+                            <div class="report-summary-card">
+                                <div class="report-label">Average Order Value</div>
+                                <div class="report-value" id="averageOrderValue">₹0.00</div>
+                            </div>
+                        </div>
+
+                        <div class="report-section">
+    <h3>Sales Overview</h3>
+
+    <div class="sales-period-controls">
+        <button type="button" class="btn btn-success sales-period-btn active" data-period="daily">Daily</button>
+        <button type="button" class="btn btn-default sales-period-btn" data-period="monthly">Monthly</button>
+        <button type="button" class="btn btn-default sales-period-btn" data-period="yearly">Yearly</button>
+    </div>
+
+    <div class="report-chart-container">
+        <canvas id="salesOverviewChart"></canvas>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Period</th>
+                    <th>Orders</th>
+                    <th>Sales Revenue</th>
+                </tr>
+            </thead>
+            <tbody id="salesOverviewBody">
+                <tr><td colspan="3">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="report-section">
+                            <h3>Best-Selling Products</h3>
+                            <div class="report-chart-container">
+                                <canvas id="bestSellingChart"></canvas>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Quantity Sold</th>
+                                            <th>Sales Revenue</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bestSellingBody">
+                                        <tr><td colspan="3">Loading...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="report-section">
+                            <h3>Payment Method Breakdown</h3>
+                            <div class="report-chart-container report-doughnut-container">
+                                <canvas id="paymentBreakdownChart"></canvas>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Payment Method</th>
+                                            <th>Transactions</th>
+                                            <th>Total Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="paymentBreakdownBody">
+                                        <tr><td colspan="3">Loading...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="js/packages/jquery.min.js"></script>
+    <script src="js/packages/chart.umd.min.js"></script>
+    <script src="js/custom/common.js"></script>
+    <script src="js/custom/reports.js"></script>
+</body>
+</html>

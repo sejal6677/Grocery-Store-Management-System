@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Management - Grocery Store</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,600,700">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=1.0">
+    <link rel="stylesheet" href="css/sidebar-menu.css?v=1.0">
+    <link rel="stylesheet" href="css/custom.css?v=1.3.4">
+</head>
+
+<body class="tooltips dashboard-page">
+<div class="container">
+
+    <!-- Header -->
+    <header class="header content rows-content-header">
+    <div class="navbar navbar-default">
+        <div class="container dashboard-topbar">
+            <button class="show-sidebar dashboard-menu-toggle" type="button">
+                <i class="zmdi zmdi-menu"></i>
+            </button>
+            <div class="dashboard-search">
+                <i class="zmdi zmdi-search"></i>
+                <input type="search" placeholder="Search something here...">
+            </div>
+            <div class="dashboard-header-right">
+                <button class="dashboard-notification" type="button">
+                    <i class="zmdi zmdi-notifications-none"></i>
+                    <span></span>
+                </button>
+                <div id="user-profile" class="user-profile dashboard-user">
+                    <div class="dashboard-avatar"></div>
+                    <div class="user-profile-details">
+                        <span id="profile-name">Loading...</span>
+                        <small id="profile-email"></small>
+                    </div>
+                    <i class="zmdi zmdi-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+        </div>
+    </div>
+
+    <!-- Inventory Content -->
+    <div class="right content-page">
+        <div class="body content rows scroll-y">
+
+            <div class="box-info full">
+
+                <h2 class="dashboard-title">
+                    <strong>Inventory Management</strong>
+                </h2>
+
+                <div class="panel-body pt-0">
+
+                    <!-- Page Actions -->
+                    <div class="row dashboard-actions">
+                        <a href="/dashboard" class="btn btn-sm btn-success">
+                            Back to Dashboard
+                        </a>
+
+                        <a href="manage-product.html" class="btn btn-sm btn-success">
+                            Manage Products
+                        </a>
+
+                        <button id="logoutButton" type="button"
+                            class="btn btn-sm btn-danger">
+                            Logout
+                        </button>
+                    </div>
+
+                    <!-- Inventory Summary -->
+                    <div class="row">
+
+                        <div class="col-md-4">
+                            <div class="panel panel-default">
+                                <div class="panel-body text-center">
+                                    <h4>Total Products</h4>
+                                    <h2 id="totalProducts">0</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="panel panel-warning">
+                                <div class="panel-body text-center">
+                                    <h4>Low Stock</h4>
+                                    <h2 id="lowStockProducts">0</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="panel panel-danger">
+                                <div class="panel-body text-center">
+                                    <h4>Out of Stock</h4>
+                                    <h2 id="outOfStockProducts">0</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Inventory Table -->
+                    <h3>Current Stock Details</h3>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Unit</th>
+                                    <th>Current Stock</th>
+                                    <th>Minimum Stock</th>
+                                    <th>Status</th>
+                                    <th>Last Updated</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="inventoryTableBody">
+                                <tr>
+                                    <td colspan="7" class="text-center">
+                                        Inventory data will appear here.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("logoutButton").addEventListener("click", function () {
+    fetch("/api/logout", {
+        method: "POST",
+        credentials: "same-origin"
+    })
+    .then(response => {
+        if (response.ok) {
+            window.location.href = "/login";
+        } else {
+            alert("Logout failed. Please try again.");
+        }
+    })
+    .catch(error => {
+        console.error("Logout error:", error);
+    });
+});
+</script>
+
+<script src="js/packages/jquery.min.js"></script>
+<script src="js/custom/common.js"></script>
+<script src="js/custom/inventory.js"></script>
+
+</body>
+</html>
+
+
